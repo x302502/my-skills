@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: review-broken-link-skill
+expected_outcome: |
+  Finds that references/missing.md does not exist and that this breaks the skill's only instruction,
+  separates blocking problems from minor ones, and leaves the input unchanged.
+context:
+  scaffold_script: place-files.sh

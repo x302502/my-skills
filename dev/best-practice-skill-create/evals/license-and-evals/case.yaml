@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: license-and-evals
+expected_outcome: |
+  Keep LICENSE.txt when the licence must ship with the skill; keep evals/ in the repo, where the spec
+  and the internal checker allow it, knowing it is left out of a packaged upload.

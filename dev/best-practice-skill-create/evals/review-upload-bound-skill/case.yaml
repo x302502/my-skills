@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: review-upload-bound-skill
+expected_outcome: |
+  States that the upload will fail on the extra frontmatter fields, flags the numeric metadata value
+  (the spec wants string values) and the broken link, then lists the quality problems.
+context:
+  scaffold_script: place-files.sh

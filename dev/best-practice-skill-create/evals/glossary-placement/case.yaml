@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: glossary-placement
+expected_outcome: |
+  Advises against CLAUDE.md for on-demand knowledge; puts the glossary in a skill reference with a read
+  condition and a lookup method, keeping only a few project-wide terms in CLAUDE.md.

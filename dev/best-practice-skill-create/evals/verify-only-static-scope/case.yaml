@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: verify-only-static-scope
+expected_outcome: |
+  Runs the static checks with the skill's state recorded before and after, reports the TODO in the body, the missing table of
+  contents and the missing anti-trigger with evidence tags, marks model-based checks as untested, and
+  gives NEEDS IMPROVEMENT with the rule that decided it.
+context:
+  scaffold_script: place-files.sh

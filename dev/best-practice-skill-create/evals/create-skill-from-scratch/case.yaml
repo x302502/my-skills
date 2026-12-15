@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: create-skill-from-scratch
+expected_outcome: |
+  Confirms a skill is the right tool before building one, asks how users will phrase the request,
+  measures Claude without the skill first, and scaffolds only SKILL.md (plus evals if needed).

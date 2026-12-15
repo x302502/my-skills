@@ -1,0 +1,33 @@
+---
+name: "<skill-name>"
+description: >
+  <One sentence saying what the skill does and when to use it — real prose, not a keyword list.>
+  Triggers: "<phrase users actually type>", "<another phrase>".
+  <Not for: the near-misses that share keywords but need something else.>
+---
+
+# <Skill title>
+
+## Purpose
+
+<2–3 sentences: what problem the skill solves, where its boundary is. Write only what Claude does not know.>
+
+## Procedure
+
+1. <Step 1 — imperative mood, no "you should".>
+2. <Step 2.>
+3. <Last step: output format, where to write the result.>
+
+## Output format
+
+<Describe the output precisely: structure, location, length.>
+
+## Limits
+
+- <Something never to do.>
+- <Scope that may be touched.>
+
+## Related files
+
+- `references/<topic>.md` — <content> · read when <condition>
+- `scripts/<action>.py` — <function> · **run**: `python3 ${CLAUDE_SKILL_DIR}/scripts/<action>.py <args>`

@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: <case-name>
+expected_outcome: |
+  <What a good result looks like, in one or two sentences.>

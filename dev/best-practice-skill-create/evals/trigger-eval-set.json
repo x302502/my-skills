@@ -1,0 +1,22 @@
+[
+  {"query": "tôi vừa viết xong skill srs-lookup ở .claude/skills/srs-lookup, review giúp cấu trúc thư mục với frontmatter xem đúng chuẩn team chưa, có file references/glossary.md dài gần 900 dòng", "should_trigger": true},
+  {"query": "verify the orca-team skill in VERIFY_ONLY mode. don't touch any file in it, I just want a report with evidence for each finding and a pass/fail verdict", "should_trigger": true},
+  {"query": "we paste the same 6-step release checklist into chat every friday (bump version, changelog, tag, build, smoke test, announce). worth making it a skill or should it just live in CLAUDE.md? its about 40 lines", "should_trigger": true},
+  {"query": "write the SKILL.md for a commit message helper. it should only run when I type /commit-msg, never on its own, and it needs the staged diff injected before claude reads it", "should_trigger": true},
+  {"query": "my skill's description is just 'Helps with Excel.' and claude never picks it up when people ask about the budget xlsx files in finance/2026/. how do I rewrite it so it triggers but doesnt fire on every csv question", "should_trigger": true},
+  {"query": "going to upload my idea-check skill to claude.ai for the BD team. the frontmatter has category: business and context: fork, will the upload go through?", "should_trigger": true},
+  {"query": "set up evals for the api-contract-review skill: 3 test cases plus a should/should-not trigger set. what format, and where do the files go so claude plugin eval can run them", "should_trigger": true},
+  {"query": "check_skill.py keeps warning 'unfilled placeholders' on references/guide.md in my pdf-forms skill but I filled everything in. can you figure out if the checker is wrong or my file is", "should_trigger": true},
+  {"query": "our report skill has a 300-line JSON schema that scripts/validate_report.py loads at runtime. does it belong in references/ or assets/, and does SKILL.md need to mention it?", "should_trigger": true},
+  {"query": "audit session-team: is SKILL.md under the token budget, are all the role files in assets/roles referenced, anything orphaned or named wrong? report only, no edits", "should_trigger": true},
+  {"query": "fix the frontmatter in content/posts/2024-hugo-migration.md, the date field is breaking hugo build with 'unable to parse date'", "should_trigger": false},
+  {"query": "review PR #482 in the payments repo, mostly the refund endpoint validation and whether the new error codes break the mobile client", "should_trigger": false},
+  {"query": "write test cases in TestRail format for the login screen: account locks after 5 failed attempts, OTP expires after 2 minutes, remember-me lasts 30 days", "should_trigger": false},
+  {"query": "add a pre-commit hook to this repo that runs ruff and prettier on staged files only, and skips the vendor/ folder", "should_trigger": false},
+  {"query": "create a GitHub Actions workflow that runs pytest with 2 workers on every PR to main and uploads the coverage xml as an artifact", "should_trigger": false},
+  {"query": "update CLAUDE.md so agents in this repo use pnpm rather than npm and never touch the generated/ folder", "should_trigger": false},
+  {"query": "i need to get better at presenting before the quarterly demo next week, any exercises to improve my public speaking skills?", "should_trigger": false},
+  {"query": "write a python script that scaffolds a new FastAPI module with router.py, schemas.py, service.py and a tests folder, like our existing users module", "should_trigger": false},
+  {"query": "the docker-compose.yml has a yaml indentation error on the redis service around line 23, docker compose up refuses to start", "should_trigger": false},
+  {"query": "use the pdf skill to pull the tables out of reports/Q3-board-pack.pdf into a csv per table", "should_trigger": false}
+]
