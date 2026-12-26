@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: fix-repeated-mistake
+expected_outcome: |
+  Advises against repeating the instruction more loudly and moves the rule into a script or a
+  failing check that names the bad entries, proven on an output that had the mistake.

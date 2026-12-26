@@ -34,3 +34,7 @@ python3 -m pip install -r skills/best-practice-skill-create/scripts/requirements
 python3 skills/best-practice-skill-create/scripts/check_skill.py skills/best-practice-skill-create --strict
 python3 -m unittest discover -s dev/best-practice-skill-create/tests -v
 ```
+
+When editing a skill, also run its cases in `dev/<name>/evals/` against the old and the new version.
+For `best-practice-skill-create`: eight functional cases, plus `trigger-eval-set.json` with 20
+should/should-not queries for `skill-creator`'s `run_eval.py`.

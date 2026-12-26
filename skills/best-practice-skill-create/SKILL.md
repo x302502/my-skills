@@ -13,15 +13,13 @@ description: >
   existing skill to do a task, and not for human skills such as public speaking.
 metadata:
   status: stable
-  version: 0.6.3
+  version: 0.7.0
   scope: internal
 ---
 
 # Skill authoring standard
 
 Defines directory layout, frontmatter and writing style for every skill in the plugin set. Apply when creating, editing and reviewing.
-
-Numeric thresholds, hard errors and the scoring process live in `references/validation.md`. Full frontmatter detail and substitution variables live in `references/frontmatter-full.md`. Body and script rules that are only summarised here live in `references/body-and-script-rules.md`.
 
 ## Step 0 — Decide whether a skill is needed
 
@@ -107,7 +105,7 @@ Default is kebab-case (`a-b-c`): lowercase, digits, single hyphens, no spaces. W
 | `.ps1` | Verb-Noun PascalCase | `Get-Report.ps1` |
 | everything else (`.md` `.sh` `.js` `.ts` `.json` `.yaml` `.txt` …) | kebab-case | `routes-selectors.md`, `run-tests.sh` |
 
-Only the part before the first `.` is checked, so `report.schema.json` and `api.test.ts` are fine. Exempt: `SKILL.md` and its templates, `LICENSE*`, human files (README, CHANGELOG, AGENTS), flat upper-case reference documents at the skill root (S3), names a tool fixes (`Makefile`, `Dockerfile`, `Cargo.toml`, `go.mod`, `__init__.py`), a leading `_` on a private Python module, and everything under `assets/`, whose names the output format or the upstream source sets. `check_skill.py` warns on violations; exempt other fixed names, such as a vendored schema tree or numbered migrations, with `--ignore-names=<glob>`.
+Names fixed by a tool (`Makefile`, `go.mod`, `__init__.py`), `LICENSE*`, human files (README, CHANGELOG) and everything under `assets/` are exempt. `check_skill.py` warns on violations; silence another fixed name with `--ignore-names=<glob>`.
 
 ## Frontmatter
 
@@ -248,6 +246,11 @@ Three modes; pick by what the user asks for.
   5. Layout: start with `SKILL.md` only (S1); add `references/`, `scripts/` or `assets/` when a concrete file needs one.
 
   Then write evals before the body: turn the recorded failures into test cases, write just enough skill to pass, repeat. Read `references/evaluation.md` before writing the first test case; it holds the case format, baseline rules, assertion rules, trigger evaluation and the done criteria.
+
+  **Optimise every new skill** by `references/optimization.md`:
+  - *Before the body* (O1–O4): what code or exact maths can decide goes to a script, judgement stays in prose; every step ends on a checkable condition; every prescribed check runs in the target environment; every script is proven on a unit done by hand.
+  - *After the evals first pass* (O5–O6): cut lines that do not change behaviour, rerun the same evals, keep the cut only if no outcome gets worse. Never cut an unenforced safety rule.
+  - *When a mistake repeats* (O7): script it, then check it, then reshape the step; add a sentence last. Run the new script or check on an output that had the mistake and confirm it catches it.
 - **REVIEW** — someone asks to review, check or sanity-check a skill. Run `check_skill.py` on it, then read the whole "Review checklist" section of `references/validation.md` (a grep hit is not enough) and say which items fail; report what blocks the skill before minor problems. Change files only when asked.
 - **VERIFY_ONLY** — audit an existing skill and report, changing nothing. Read `references/verification.md` before the first command: the no-edit contract starts at step 1, and the file holds the checklist, severity levels, verdict rules and report template.
 
@@ -263,7 +266,6 @@ Run `python3 ${CLAUDE_SKILL_DIR}/scripts/scaffold_skill.py <skill-name>`. It cre
 
 Requires Python 3.10+. The scaffold needs only the standard library; the checker needs PyYAML.
 Install dependencies with `python3 -m pip install -r "${CLAUDE_SKILL_DIR}/scripts/requirements.txt"`.
-Run the regression tests when editing the scripts, from the root of the source repo (they are not installed with the skill): `python3 -m unittest discover -s dev/best-practice-skill-create/tests -v`.
 
 - `scripts/scaffold_skill.py` — scaffolds a new skill.
   **Run**: `python3 ${CLAUDE_SKILL_DIR}/scripts/scaffold_skill.py <name> [--with=references,scripts]`
@@ -281,6 +283,8 @@ feedback loop from B11. Clean is necessary, not sufficient: the checker cannot j
 
 - `references/evaluation.md` — eval standard (E1–E9): case folders, baseline, outcome vs process
   assertions, runs and workspace, trigger evaluation, done criteria. Read before writing or judging evals
+- `references/optimization.md` — rules O1–O7 for a lean, verifiable new skill. Read before the body,
+  after its evals first pass, and when a mistake repeats
 - `references/verification.md` — VERIFY_ONLY protocol: no-edit contract, checklist, evidence tags,
   severity, verdict rules, score rubric, report template. Read before verifying a skill
 - `references/validation.md` — token thresholds, hard errors, the reachability mechanism,
@@ -308,12 +312,4 @@ feedback loop from B11. Clean is necessary, not sufficient: the checker cannot j
 - `examples/complete-skill.md` — skill with references/scripts/assets/evals, and how to organise
   the "Related files" section to separate always-read from read-when-needed
 
-### Test cases for this skill
-
-They live in the source repo under `dev/best-practice-skill-create/evals/` and are not installed with the skill.
-
-- `<case-name>/` — six functional cases (E2 format); run them when editing this standard to check nothing breaks
-- `trigger-eval-set.json` — 20 should/should-not trigger queries for `run_eval.py` (E7)
-
 Sources: [Agent Skills specification](https://agentskills.io/specification) and [Claude Code skills](https://code.claude.com/docs/en/skills).
-The thresholds and team conventions are not general requirements of the spec.

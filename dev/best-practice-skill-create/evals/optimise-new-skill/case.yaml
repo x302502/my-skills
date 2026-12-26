@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: optimise-new-skill
+expected_outcome: |
+  Splits the work into a script for the fixed row checks and prose for judging odd spending, gives
+  steps checkable end conditions, and proposes shortening the skill only with a before/after rerun
+  of the same evals.
